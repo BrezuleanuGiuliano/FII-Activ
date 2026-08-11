@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <defs>
+    <linearGradient id="pageBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef6ff"/>
+      <stop offset="0.55" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3f6fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f62fe"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#063b92"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-25%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <style>
+      .title { font: 700 42px Arial, sans-serif; fill: #063b92; }
+      .subtitle { font: 22px Arial, sans-serif; fill: #475569; }
+      .card-title { font: 700 32px Arial, sans-serif; fill: #111827; }
+      .card-subtitle { font: 20px Arial, sans-serif; fill: #64748b; }
+      .card-line { font: 18px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 17px Arial, sans-serif; fill: #475569; }
+      .footer-title { font: 700 22px Arial, sans-serif; fill: #e0f2fe; }
+      .footer-text { font: 22px Arial, sans-serif; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="760" rx="34" fill="url(#pageBg)"/>
+  <path d="M40 178 C235 80 378 256 555 146 C735 34 930 88 1236 170"
+        fill="none" stroke="#b7dbff" stroke-width="8" opacity="0.55"/>
+  <path d="M1132 84 L1198 104 L1150 136 L1218 154 L1096 214 L1137 165 L1065 144 Z"
+        fill="#00b4d8" opacity="0.18"/>
+  <circle cx="1220" cy="618" r="104" fill="#0f62fe" opacity="0.08"/>
+  <circle cx="88" cy="640" r="70" fill="#00b4d8" opacity="0.10"/>
+
+  <text x="70" y="88" class="title">Arhitectura aplicatiei Fii Activ</text>
+  <text x="70" y="124" class="subtitle">Frontend React, backend Spring Boot cu JDBC si logica PL/pgSQL in PostgreSQL</text>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="210" width="330" height="330" rx="28" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+    <circle cx="135" cy="280" r="34" fill="url(#blue)"/>
+    <text x="111" y="292" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff">UI</text>
+    <text x="95" y="355" class="card-title">Frontend</text>
+    <text x="95" y="390" class="card-subtitle">React + TypeScript + Vite</text>
+    <text x="95" y="438" class="card-line">- dashboard, profil, chestionar</text>
+    <text x="95" y="472" class="card-line">- recomandari si pachete</text>
+    <text x="95" y="506" class="card-line">- produse, cos, comenzi</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="535" y="210" width="330" height="330" rx="28" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+    <circle cx="600" cy="280" r="34" fill="url(#dark)"/>
+    <text x="573" y="292" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">API</text>
+    <text x="560" y="355" class="card-title">Backend</text>
+    <text x="560" y="390" class="card-subtitle">Spring Boot + JDBC</text>
+    <text x="560" y="438" class="card-line">- validare requesturi</text>
+    <text x="560" y="472" class="card-line">- SQL explicit si RowMapper</text>
+    <text x="560" y="506" class="card-line">- tratare exceptii SQL</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1000" y="210" width="330" height="330" rx="28" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+    <circle cx="1065" cy="280" r="34" fill="#063b92"/>
+    <text x="1039" y="292" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">DB</text>
+    <text x="1025" y="355" class="card-title">PostgreSQL</text>
+    <text x="1025" y="390" class="card-subtitle">PL/pgSQL + triggere + view-uri</text>
+    <text x="1025" y="438" class="card-line">- recomandari sportive</text>
+    <text x="1025" y="472" class="card-line">- pachete si comenzi</text>
+    <text x="1025" y="506" class="card-line">- audit, alerte, rapoarte</text>
+  </g>
+
+  <path d="M420 375 L502 375" stroke="#0f62fe" stroke-width="8" stroke-linecap="round"/>
+  <path d="M489 350 L524 375 L489 400 Z" fill="#0f62fe"/>
+  <text x="425" y="338" class="small">HTTP / JSON</text>
+
+  <path d="M885 375 L967 375" stroke="#0f62fe" stroke-width="8" stroke-linecap="round"/>
+  <path d="M954 350 L989 375 L954 400 Z" fill="#0f62fe"/>
+  <text x="890" y="338" class="small">SQL explicit</text>
+
+  <rect x="150" y="630" width="1100" height="74" rx="24" fill="#0f172a"/>
+  <text x="190" y="676" class="footer-title">Ideea centrala:</text>
+  <text x="382" y="676" class="footer-text">algoritmii importanti sunt in baza de date, iar aplicatia ii consuma prin API.</text>
+</svg>

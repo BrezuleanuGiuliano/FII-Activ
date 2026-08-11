@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#063b92"/>
+      <stop offset="1" stop-color="#0f62fe"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="900" fill="#f8fbff"/>
+  <text x="60" y="60" font-family="Arial" font-size="34" font-weight="700" fill="#063b92" style="white-space: pre;">Diagrama E/A - vedere de ansamblu</text>
+  <text x="60" y="96" font-family="Arial" font-size="18" fill="#475569" style="white-space: pre;">Schema este impartita in trei zone: utilizatori si chestionare, recomandari sportive, produse si comenzi.</text>
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="55" y="140" width="390" height="610" rx="26" fill="#ffffff" stroke="#bfdbfe"/>
+    <rect x="55" y="140" width="390" height="52" rx="26" fill="url(#blue)"/>
+    <text x="82" y="174" font-size="22" font-weight="700" fill="#fff" style="white-space: pre;">Utilizatori si chestionare</text>
+    <rect x="95" y="230" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="120" y="257" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">app_user</text>
+    <text x="120" y="278" font-size="14" fill="#475569" style="white-space: pre;">PK user_id, email UNIQUE</text>
+    <rect x="95" y="325" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="120" y="352" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">user_profile</text>
+    <text x="120" y="373" font-size="14" fill="#475569" style="white-space: pre;">FK user_id UNIQUE</text>
+    <rect x="95" y="420" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="120" y="447" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">questionnaire</text>
+    <text x="120" y="468" font-size="14" fill="#475569" style="white-space: pre;">FK user_id, budget, level</text>
+    <rect x="95" y="515" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="120" y="542" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">questionnaire_answer</text>
+    <text x="120" y="563" font-size="14" fill="#475569" style="white-space: pre;">FK questionnaire, option</text>
+    <rect x="95" y="610" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="118" y="638" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">question</text>
+    <text x="118" y="660" font-size="14" fill="#475569" style="white-space: pre;">dimension</text>
+    <rect x="260" y="610" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="282" y="638" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">option</text>
+    <text x="282" y="660" font-size="14" fill="#475569" style="white-space: pre;">numeric_value</text>
+  </g>
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="505" y="140" width="390" height="610" rx="26" fill="#ffffff" stroke="#bfdbfe"/>
+    <rect x="505" y="140" width="390" height="52" rx="26" fill="url(#blue)"/>
+    <text x="532" y="174" font-size="22" font-weight="700" fill="#fff" style="white-space: pre;">Recomandari sportive</text>
+    <rect x="545" y="230" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="570" y="257" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">sport</text>
+    <text x="570" y="278" font-size="14" fill="#475569" style="white-space: pre;">activity, environment, effort</text>
+    <rect x="545" y="325" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="568" y="352" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">sport_goal</text>
+    <text x="568" y="373" font-size="14" fill="#475569" style="white-space: pre;">MVD goals</text>
+    <rect x="710" y="325" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="733" y="352" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">restriction</text>
+    <text x="733" y="373" font-size="14" fill="#475569" style="white-space: pre;">medical rule</text>
+    <rect x="545" y="420" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="570" y="447" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">sport_recommendation</text>
+    <text x="570" y="468" font-size="14" fill="#475569" style="white-space: pre;">score, rank, explanation</text>
+    <rect x="545" y="515" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="570" y="542" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">sport_equipment_rule</text>
+    <text x="570" y="563" font-size="14" fill="#475569" style="white-space: pre;">sport + category + level</text>
+    <rect x="545" y="610" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="570" y="637" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">medical_restriction</text>
+    <text x="570" y="658" font-size="14" fill="#475569" style="white-space: pre;">coduri medicale si penalizari</text>
+  </g>
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="955" y="140" width="390" height="610" rx="26" fill="#ffffff" stroke="#bfdbfe"/>
+    <rect x="955" y="140" width="390" height="52" rx="26" fill="url(#blue)"/>
+    <text x="982" y="174" font-size="22" font-weight="700" fill="#fff" style="white-space: pre;">Produse, stocuri si comenzi</text>
+    <rect x="995" y="230" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1020" y="257" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">product_category</text>
+    <text x="1020" y="278" font-size="14" fill="#475569" style="white-space: pre;">categorii sportive</text>
+    <rect x="995" y="325" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1020" y="352" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">product</text>
+    <text x="1020" y="373" font-size="14" fill="#475569" style="white-space: pre;">price, brand, level_target</text>
+    <rect x="995" y="420" width="310" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1020" y="447" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">inventory</text>
+    <text x="1020" y="468" font-size="14" fill="#475569" style="white-space: pre;">quantity, min_quantity</text>
+    <rect x="995" y="515" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1017" y="542" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">package</text>
+    <text x="1017" y="563" font-size="14" fill="#475569" style="white-space: pre;">generated</text>
+    <rect x="1160" y="515" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1182" y="542" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">package_item</text>
+    <text x="1182" y="563" font-size="14" fill="#475569" style="white-space: pre;">products</text>
+    <rect x="995" y="610" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1017" y="637" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">order</text>
+    <text x="1017" y="658" font-size="14" fill="#475569" style="white-space: pre;">customer</text>
+    <rect x="1160" y="610" width="145" height="64" rx="14" fill="#eef6ff" stroke="#bfdbfe"/>
+    <text x="1182" y="637" font-size="18" font-weight="700" fill="#111827" style="white-space: pre;">order_item</text>
+    <text x="1182" y="658" font-size="14" fill="#475569" style="white-space: pre;">products</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M250 294 V325"/>
+    <path d="M250 389 V420"/>
+    <path d="M250 484 V515"/>
+    <path d="M240 642 H260"/>
+    <path d="M700 294 V325"/>
+    <path d="M700 389 V420"/>
+    <path d="M700 484 V515"/>
+    <path d="M1150 294 V325"/>
+    <path d="M1150 389 V420"/>
+    <path d="M1140 547 H1160"/>
+    <path d="M1140 642 H1160"/>
+    <path d="M445 452 H545"/>
+    <path d="M855 547 H995"/>
+  </g>
+  <rect x="125" y="805" width="946.809" height="52" rx="20" fill="#0f172a" style=""/>
+  <text x="160" y="838" font-family="Arial" font-size="18" font-weight="700" fill="#e0f2fe" style="white-space: pre;">Nota:</text>
+  <text x="220" y="838" font-family="Arial" font-size="18" fill="#fff" style="white-space: pre;">tabelele de asociere separa dependentele multivaluate si sustin argumentarea formei normale 4NF.</text>
+</svg>

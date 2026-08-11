@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f62fe"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#0f62fe"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="820" fill="#f8fbff"/>
+  <text x="60" y="60" font-family="Arial" font-size="34" font-weight="700" fill="#063b92">Analiza normalizarii pana la 4NF</text>
+  <text x="60" y="96" font-family="Arial" font-size="18" fill="#475569">Pornim de la o relatie universala, identificam dependentele, apoi descompunem in entitati si asocieri.</text>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="70" y="155" width="280" height="190" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="70" y="155" width="280" height="46" rx="22" fill="#0f172a"/>
+    <text x="95" y="185" font-size="21" font-weight="700" fill="#fff">1. Relatie universala</text>
+    <text x="95" y="235" font-size="16" fill="#1f2937">R contine date despre:</text>
+    <text x="112" y="265" font-size="15" fill="#475569">• utilizatori</text>
+    <text x="112" y="292" font-size="15" fill="#475569">• chestionare</text>
+    <text x="112" y="319" font-size="15" fill="#475569">• sporturi, produse, comenzi</text>
+  </g>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="420" y="155" width="280" height="190" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="420" y="155" width="280" height="46" rx="22" fill="url(#blue)"/>
+    <text x="445" y="185" font-size="21" font-weight="700" fill="#fff">2. Dependente F</text>
+    <text x="445" y="235" font-size="16" fill="#111827">user_id → email, role</text>
+    <text x="445" y="270" font-size="16" fill="#111827">product_id → name, price</text>
+    <text x="445" y="305" font-size="16" fill="#111827">question_id → text</text>
+  </g>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="770" y="155" width="280" height="190" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="770" y="155" width="280" height="46" rx="22" fill="#063b92"/>
+    <text x="795" y="185" font-size="21" font-weight="700" fill="#fff">3. BCNF</text>
+    <text x="795" y="235" font-size="16" fill="#111827">app_user</text>
+    <text x="795" y="265" font-size="16" fill="#111827">product</text>
+    <text x="795" y="295" font-size="16" fill="#111827">question</text>
+    <text x="795" y="325" font-size="16" fill="#111827">inventory</text>
+  </g>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="1120" y="155" width="220" height="190" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="1120" y="155" width="220" height="46" rx="22" fill="url(#blue)"/>
+    <text x="1145" y="185" font-size="21" font-weight="700" fill="#fff">Rezultat</text>
+    <text x="1145" y="235" font-size="16" fill="#111827">Fiecare atribut</text>
+    <text x="1145" y="265" font-size="16" fill="#111827">depinde de cheia</text>
+    <text x="1145" y="295" font-size="16" fill="#111827">tabelului sau.</text>
+  </g>
+
+  <g stroke="#0f62fe" stroke-width="6" marker-end="url(#arrow)">
+    <path d="M360 250 H405"/>
+    <path d="M710 250 H755"/>
+    <path d="M1060 250 H1105"/>
+  </g>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="180" y="480" width="430" height="210" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="180" y="480" width="430" height="46" rx="22" fill="#0f172a"/>
+    <text x="210" y="510" font-size="21" font-weight="700" fill="#fff">Dependente multivaluate</text>
+    <text x="210" y="562" font-size="17" fill="#111827">sport_id ↠ goal_code</text>
+    <text x="210" y="595" font-size="17" fill="#111827">sport_id ↠ restriction_id</text>
+    <text x="210" y="628" font-size="17" fill="#111827">sport_id ↠ equipment_rule</text>
+    <text x="210" y="661" font-size="17" fill="#111827">order_id ↠ product_id</text>
+  </g>
+
+  <g font-family="Arial" filter="url(#shadow)">
+    <rect x="790" y="480" width="430" height="210" rx="22" fill="#fff" stroke="#bfdbfe"/>
+    <rect x="790" y="480" width="430" height="46" rx="22" fill="url(#blue)"/>
+    <text x="820" y="510" font-size="21" font-weight="700" fill="#fff">Descompunere 4NF</text>
+    <text x="820" y="562" font-size="17" fill="#111827">sport_goal</text>
+    <text x="820" y="595" font-size="17" fill="#111827">sport_restriction_rule</text>
+    <text x="820" y="628" font-size="17" fill="#111827">sport_equipment_rule</text>
+    <text x="820" y="661" font-size="17" fill="#111827">order_item / package_item</text>
+  </g>
+
+  <path d="M635 585 H765" stroke="#0f62fe" stroke-width="6" marker-end="url(#arrow)"/>
+  <rect x="250" y="740" width="900" height="42" rx="18" fill="#dbeafe"/>
+  <text x="285" y="767" font-family="Arial" font-size="18" font-weight="700" fill="#063b92">Concluzie: colectiile independente sunt separate, deci schema finala poate fi argumentata in 4NF.</text>
+</svg>

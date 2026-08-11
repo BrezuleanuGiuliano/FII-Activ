@@ -1,0 +1,52 @@
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+th, td { border-bottom: 1px solid #e5edf8; padding: 12px; text-align: left; vertical-align: middle; }
+th { background: #f1f7ff; color: var(--color-primary-dark); font-size: .88rem; text-transform: uppercase; }
+tr:hover td { background: #f8fbff; }
+td input { min-width: 90px; width: 100%; }
+.low-stock td { background: #fff7ed; }
+.low-stock td:first-child::after { content: "  Stoc scazut"; color: var(--color-warning); font-weight: 900; }
+.admin-table, .table-card table { overflow: hidden; }
+.admin-table-card {
+  background: var(--color-surface);
+  border: 1px solid rgba(15, 98, 254, .12);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  overflow-x: auto;
+}
+.compact-select {
+  background: #f8fbff;
+  border: 1px solid #cfe3ff;
+  border-radius: 10px;
+  color: var(--color-dark);
+  font-weight: 800;
+  min-width: 130px;
+  padding: 8px 10px;
+}
+.compact-list {
+  list-style: none;
+  margin: 0;
+  max-width: 260px;
+  padding: 0;
+}
+.compact-list li {
+  color: var(--color-gray);
+  font-size: .9rem;
+  margin: 2px 0;
+}
+.admin-product-thumb {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(56,189,248,.28), transparent 28%),
+    linear-gradient(135deg, #edf6ff, #dff7ff);
+  border: 1px solid #cfe3ff;
+  border-radius: 12px;
+  height: 54px;
+  object-fit: contain;
+  padding: 4px;
+  width: 64px;
+}
+@media (max-width: 760px) {
+  .nav-user { margin-left: 0; width: 100%; }
+  .page-shell { padding: 20px 14px 38px; }
+  .app-nav { padding: 10px 12px; }
+  th, td { padding: 10px 8px; }
+}

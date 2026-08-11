@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{svg}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{array}
+
+\geometry{margin=1.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setlist[itemize]{leftmargin=0.7cm, itemsep=0.1em, topsep=0.1em}
+\setlist[enumerate]{leftmargin=0.7cm, itemsep=0.1em, topsep=0.1em}
+
+\definecolor{primary}{RGB}{15,98,254}
+\definecolor{darkblue}{RGB}{6,59,146}
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codeframe}{RGB}{210,218,230}
+
+\lstdefinestyle{projectcode}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2
+}
+\lstset{style=projectcode}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=primary
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.7cm}
+    {\Huge \textbf{Fii Activ}}\\[0.35cm]
+    {\Large E-shop de articole sportive bazat pe recomandari}\\[0.8cm]
+    {\Large Referat-proiect}\\[1.4cm]
+
+    \begin{tabular}{rl}
+        Student: & \textbf{Brezuleanu Petru Giuliano} \\
+        Grupa: & \textbf{2A3} \\
+        Disciplina: & \textbf{Practica Sisteme de Gestiune pentru Baze de Date} \\
+        Tehnologii: & PostgreSQL, PL/pgSQL, Java Spring Boot JDBC, React TypeScript
+    \end{tabular}
+
+    \vfill
+    {\large 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introducere si scenariu}
+
+Proiectul \textbf{Fii Activ} este o aplicatie web full-stack care combina un e-shop de articole sportive cu un sistem de recomandari personalizate. Utilizatorul completeaza profilul si un chestionar despre obiective, timp liber, buget, preferinte sportive si restrictii medicale. Baza de date calculeaza sporturile potrivite, genereaza pachete de echipamente si verifica stocul la plasarea comenzilor.
+
+Aplicatia are doua roluri:
+\begin{itemize}
+  \item \textbf{USER}: completeaza profilul si chestionarul, primeste recomandari, genereaza pachete, adauga produse in cos si plaseaza comenzi;
+  \item \textbf{ADMIN}: gestioneaza produse, categorii, stocuri, comenzi si rapoarte.
+\end{itemize}
+
+Proiectul nu este doar CRUD. Logica importanta este implementata in PostgreSQL prin PL/pgSQL: determinarea nivelului utilizatorului, calculul scorurilor sportive, generarea recomandarilor, generarea pachetelor, plasarea comenzilor si verificarea stocului. Backend-ul Spring Boot expune endpointuri REST, valideaza cererile si apeleaza SQL explicit prin \texttt{JdbcTemplate}, \texttt{NamedParameterJdbcTemplate} si \texttt{RowMapper}. Nu se foloseste ORM, JPA sau Hibernate.
+
+\section{Cerinte de business}
+
+Cerintele de business identificate pentru proiect sunt:
+\begin{itemize}
+  \item emailul utilizatorului este unic, iar contul are rol \texttt{USER} sau \texttt{ADMIN};
+  \item profilul utilizatorului este separat de cont si contine date personale precum telefon, data nasterii, oras si ocupatie;
+  \item un utilizator poate completa mai multe chestionare, iar raspunsurile sunt folosite de algoritmul de recomandare;
+  \item intrebarile au optiuni configurabile, marcate prin coduri precum \texttt{EXPERIENCE}, \texttt{EFFORT}, \texttt{PRIMARY\_GOAL}, \texttt{MEDICAL\_RESTRICTION};
+  \item sporturile au atribute de tip activitate, mediu, efort, nivel tehnic si obiective;
+  \item recomandarile contin scor, pozitie si explicatie, fiind pastrate pentru istoric si rapoarte;
+  \item produsele sunt grupate pe categorii, au pret, brand, nivel tinta si status activ/inactiv;
+  \item fiecare produs are un singur rand de inventar, iar stocul se verifica inainte de comanda;
+  \item pachetele sunt generate automat din reguli de echipament, sport, nivel, buget si stoc disponibil;
+  \item comenzile sunt permise doar pentru conturi \texttt{USER}; administratorul are rol de gestiune;
+  \item rapoartele administrative trebuie calculate in SQL si consumate de backend/frontend.
+\end{itemize}
+
+\section{Arhitectura aplicatiei}
+
+\begin{figure}[H]
+  \centering
+  \includesvg[width=0.95\textwidth]{assets/01-architecture}
+  \caption{Arhitectura aplicatiei}
+\end{figure}
+
+Structura proiectului este impartita in trei zone:
+\begin{itemize}
+  \item \texttt{frontend/}: React, TypeScript, Vite, Axios, React Router si CSS clasic;
+  \item \texttt{backend/}: Java 21, Spring Boot, Spring Web, Spring JDBC, Validation;
+  \item \texttt{database/}: tabele, date demo, functii PL/pgSQL, triggere, view-uri si apeluri demo.
+\end{itemize}
+
+Frontend-ul consuma endpointurile reale ale backend-ului. Backend-ul nu contine algoritmul de recomandare; el doar valideaza requesturi, verifica roluri si apeleaza functii SQL. PostgreSQL pastreaza schema, constrangerile si logica procedurală. Aceasta separare pune in evidenta rolul bazei de date si respecta interdictia de a folosi ORM-uri.
+
+\section{Schema bazei de date}
+
+Schema contine 21 de tabele, mai mult decat minimul cerut:
+\begin{lstlisting}
+app_user, user_profile, questionnaire, question, question_option,
+questionnaire_answer, sport, sport_goal, medical_restriction,
+sport_restriction_rule, sport_recommendation, product_category,
+product, inventory, sport_equipment_rule, equipment_package,
+package_item, customer_order, order_item, stock_alert,
+product_price_audit
+\end{lstlisting}
+
+Principalele entitati sunt utilizatorul, profilul, chestionarul, sportul, produsul, inventarul, pachetul si comanda. Tabelele precum \texttt{sport\_goal}, \texttt{questionnaire\_answer}, \texttt{package\_item} si \texttt{order\_item} modeleaza asocieri intre entitati.
+
+ID-urile sunt generate automat cu \texttt{GENERATED BY DEFAULT AS IDENTITY}. Exemplu:
+\begin{lstlisting}
+user_id INT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY
+\end{lstlisting}
+
+Constrangerile folosite acopera cele cinci categorii discutate la baze de date:
+\begin{itemize}
+  \item \textbf{domeniu}: \texttt{CHECK (price >= 0)}, \texttt{CHECK (quantity >= 0)}, roluri si statusuri permise;
+  \item \textbf{cheie}: \texttt{PRIMARY KEY} pe fiecare tabela;
+  \item \textbf{unicitate}: email unic, un inventar pentru fiecare produs, un profil pentru fiecare user;
+  \item \textbf{integritate referentiala}: \texttt{FOREIGN KEY} intre chestionare, raspunsuri, produse si comenzi;
+  \item \textbf{nenul}: \texttt{NOT NULL} pentru campuri obligatorii.
+\end{itemize}
+
+Exemple de reguli de domeniu:
+\begin{lstlisting}
+role VARCHAR(20) NOT NULL CHECK (role IN ('USER', 'ADMIN')),
+status VARCHAR(20) NOT NULL CHECK (status IN ('ACTIVE', 'INACTIVE')),
+price NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+quantity INT NOT NULL DEFAULT 0 CHECK (quantity >= 0)
+\end{lstlisting}
+
+\section{Normalizare BCNF si 4NF}
+
+\begin{figure}[H]
+  \centering
+  \includesvg[width=0.95\textwidth]{assets/03-normalization-flow}
+  \caption{Procesul de normalizare}
+\end{figure}
+
+Pentru normalizare am pornit de la o relatie universala nenormalizata:
+\begin{lstlisting}
+R(user_id, email, password_hash, role, birth_date, phone,
+  questionnaire_id, question_id, option_id, sport_id, goal_code,
+  restriction_id, product_id, category_id, price, inventory_id,
+  package_id, order_id, quantity, unit_price)
+\end{lstlisting}
+
+Aceasta relatie ar produce redundanta: emailul s-ar repeta pentru fiecare raspuns si comanda, produsul s-ar repeta in fiecare pachet, iar sporturile ar combina artificial obiective, restrictii si reguli de echipament.
+
+Dependente functionale principale:
+\begin{lstlisting}
+user_id -> email, password_hash, role, status
+email -> user_id
+questionnaire_id -> user_id, status, calculated_level, estimated_budget
+question_id -> dimension_code, question_text, required, display_order
+option_id -> question_id, option_code, option_label, numeric_value
+sport_id -> name, activity_type, environment_type, effort_level
+product_id -> category_id, name, brand, price, level_target, active
+inventory_id -> product_id, quantity, min_quantity
+order_id -> user_id, status, total_amount, created_at
+\end{lstlisting}
+
+Pentru BCNF, fiecare determinant netrivial trebuie sa fie supercheie. In relatia universala, \texttt{user\_id}, \texttt{product\_id} sau \texttt{question\_id} nu determina toate atributele relatiei, deci R nu este in BCNF. Descompunerea creeaza tabele separate precum \texttt{app\_user}, \texttt{question}, \texttt{product}, \texttt{inventory}, \texttt{customer\_order}.
+
+Dependente multivaluate:
+\begin{lstlisting}
+sport_id ->-> goal_code
+sport_id ->-> restriction_id
+sport_id ->-> equipment_rule
+questionnaire_id ->-> answer
+question_id ->-> option_id
+package_id ->-> product_id
+order_id ->-> product_id
+\end{lstlisting}
+
+Pentru 4NF, aceste colectii independente au fost separate in tabele de asociere: \texttt{sport\_goal}, \texttt{sport\_restriction\_rule}, \texttt{sport\_equipment\_rule}, \texttt{questionnaire\_answer}, \texttt{question\_option}, \texttt{package\_item} si \texttt{order\_item}. Astfel, nu exista combinatii artificiale intre obiectivele unui sport, restrictiile sale si regulile de echipament. Schema finala este in BCNF si 4NF pentru entitatile si asocierile principale.
+
+\section{Diagrama E/A si relatii}
+
+\begin{figure}[H]
+  \centering
+  \includesvg[width=0.95\textwidth]{assets/02-er-diagram}
+  \caption{Diagrama E/A a bazei de date}
+\end{figure}
+
+Relatiile principale sunt:
+\begin{itemize}
+  \item \texttt{app\_user} -- \texttt{user\_profile}: 1-1;
+  \item \texttt{app\_user} -- \texttt{questionnaire}: 1-N;
+  \item \texttt{questionnaire} -- \texttt{questionnaire\_answer}: 1-N;
+  \item \texttt{question} -- \texttt{question\_option}: 1-N;
+  \item \texttt{sport} -- \texttt{sport\_goal}: 1-N;
+  \item \texttt{sport} -- \texttt{sport\_restriction\_rule}: 1-N;
+  \item \texttt{product\_category} -- \texttt{product}: 1-N;
+  \item \texttt{product} -- \texttt{inventory}: 1-1;
+  \item \texttt{equipment\_package} -- \texttt{package\_item}: 1-N;
+  \item \texttt{customer\_order} -- \texttt{order\_item}: 1-N.
+\end{itemize}
+
+Cheile primare sunt ID-uri numerice pentru simplitate si stabilitate. Cheile straine pastreaza integritatea referentiala. De exemplu, un \texttt{order\_item} nu poate exista fara \texttt{customer\_order} si fara \texttt{product}. Tabelele de asociere au atribute proprii acolo unde business-ul cere acest lucru, de exemplu \texttt{unit\_price} in \texttt{order\_item} pastreaza pretul produsului la momentul comenzii.
+
+\section{Scripturi SQL si date demo}
+
+Folderul \texttt{database/} contine scripturile:
+\begin{lstlisting}
+01_create_tables.sql          -- schema si constrangeri
+02_seed_data.sql              -- date demo coerente
+03_functions_recommendations.sql
+04_functions_equipment.sql
+05_triggers.sql
+06_reports.sql
+07_demo_calls.sql
+\end{lstlisting}
+
+Scriptul de seed introduce utilizatori, profiluri, chestionare, intrebari, optiuni, sporturi, restrictii, categorii, produse, inventar, pachete, comenzi si rapoarte. In baza locala folosita la proiect exista peste 15 randuri pentru tabelele importante, de exemplu: 19 utilizatori, 22 chestionare, 46 produse, 46 randuri de inventar, 330 raspunsuri la chestionare, 55 reguli de echipament si 40 recomandari sportive.
+
+Ordinea de rulare:
+\begin{lstlisting}
+psql -U postgres -d sport_shop -f database/01_create_tables.sql
+psql -U postgres -d sport_shop -f database/02_seed_data.sql
+psql -U postgres -d sport_shop -f database/03_functions_recommendations.sql
+psql -U postgres -d sport_shop -f database/04_functions_equipment.sql
+psql -U postgres -d sport_shop -f database/05_triggers.sql
+psql -U postgres -d sport_shop -f database/06_reports.sql
+\end{lstlisting}
+
+\section{Algoritmi PL/pgSQL}
+
+\begin{figure}[H]
+  \centering
+  \includesvg[width=0.95\textwidth]{assets/04-business-flow}
+  \caption{Flux functional de la chestionar la comanda}
+\end{figure}
+
+\subsection{Recomandari sportive}
+
+Functia \texttt{determine\_user\_level(p\_questionnaire\_id)} calculeaza nivelul utilizatorului: \texttt{BEGINNER}, \texttt{INTERMEDIATE} sau \texttt{ADVANCED}. Ea foloseste raspunsuri despre experienta, frecventa antrenamentelor, toleranta la efort, progres tehnic si interes pentru competitie. Daca datele sunt incomplete, arunca:
+\begin{lstlisting}
+INCOMPLETE_QUESTIONNAIRE: Chestionarul nu este complet
+\end{lstlisting}
+
+Functia \texttt{calculate\_sport\_score(p\_questionnaire\_id, p\_sport\_id)} combina criterii ponderate: tip de activitate, mediu, efort, obiective, timp liber, socializare, progres tehnic, competitie si penalizari medicale. Scorul final este folosit pentru ordonarea sporturilor.
+
+Functia \texttt{generate\_sport\_recommendations(p\_questionnaire\_id)} actualizeaza nivelul calculat, sterge recomandarile vechi si insereaza top 5 sporturi cu \texttt{score}, \texttt{rank\_position} si \texttt{explanation}. Calculul se face pentru toate sporturile, nu prin reguli hardcodate pentru un singur sport.
+
+\subsection{Pachete si comenzi}
+
+\texttt{generate\_equipment\_package(p\_user\_id, p\_questionnaire\_id, p\_sport\_id)} creeaza un pachet pe baza sportului ales, nivelului utilizatorului, bugetului, regulilor din \texttt{sport\_equipment\_rule}, produselor active si stocului disponibil. Produsele obligatorii sunt prioritare, iar produsele optionale sunt adaugate doar daca se incadreaza in buget.
+
+\texttt{place\_order\_from\_package(p\_user\_id, p\_package\_id)} verifica daca pachetul apartine utilizatorului, verifica toate stocurile cu \texttt{FOR UPDATE}, creeaza \texttt{customer\_order}, insereaza \texttt{order\_item} si scade stocurile. Daca exista un produs fara stoc suficient, baza de date arunca:
+\begin{lstlisting}
+INSUFFICIENT_STOCK: Stoc insuficient pentru produsul ...
+\end{lstlisting}
+
+Pentru cosul de produse exista si \texttt{place\_order\_from\_items(p\_user\_id, p\_items JSONB)}, care valideaza produsele, cantitatile, disponibilitatea si stocul inainte de a crea comanda.
+
+\section{Triggere, exceptii si rapoarte}
+
+Proiectul are 3 triggere:
+\begin{itemize}
+  \item \texttt{before\_inventory\_update\_set\_updated\_at}: seteaza automat \texttt{inventory.updated\_at};
+  \item \texttt{after\_inventory\_update\_low\_stock\_alert}: insereaza alerta in \texttt{stock\_alert} cand \texttt{quantity < min\_quantity};
+  \item \texttt{after\_product\_price\_update\_audit}: insereaza audit in \texttt{product\_price\_audit} la modificarea pretului.
+\end{itemize}
+
+Backend-ul prinde exceptiile SQL in \texttt{GlobalExceptionHandler}. Exemple:
+\begin{lstlisting}
+INSUFFICIENT_STOCK -> HTTP 409 Conflict
+INCOMPLETE_QUESTIONNAIRE -> HTTP 400 Bad Request
+PACKAGE_NOT_FOUND_OR_FORBIDDEN -> HTTP 403 Forbidden
+EMPTY_ORDER -> HTTP 400 Bad Request
+\end{lstlisting}
+
+Rapoartele administrative sunt view-uri SQL:
+\begin{lstlisting}
+v_top_recommended_sports
+v_revenue_by_sport
+v_user_level_distribution
+v_low_stock_products
+v_budget_vs_order_value
+v_recommendation_to_order_conversion
+\end{lstlisting}
+
+Acestea sunt consumate de pagina \texttt{AdminReportsPage} pentru statistici despre recomandari, venituri, stocuri si conversie recomandare--comanda.
+
+\section{Aplicatia client si interfata grafica}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots-optimized/02-dashboard-user.jpg}
+  \caption{Dashboard utilizator}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots-optimized/04-questionnaire.jpg}
+  \caption{Chestionarul sportiv}
+\end{figure}
+
+Frontend-ul este realizat in React + TypeScript si consuma endpointurile reale. Utilizatorul se autentifica, completeaza profilul si chestionarul, vede recomandari si poate genera pachete. Rolul este pastrat in \texttt{localStorage}, iar backend-ul verifica accesul pentru endpointurile administrative.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots-optimized/05-recommendations.jpg}
+  \caption{Recomandari generate din PL/pgSQL}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots-optimized/07-cart.jpg}
+  \caption{Cosul de produse}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots-optimized/09-admin-reports.jpg}
+  \caption{Rapoarte administrative}
+\end{figure}
+
+Interfata demonstreaza ca proiectul nu este rulat doar din IDE sau consola. Fluxul complet poate fi prezentat astfel: login ca user, completare chestionar, generare recomandari, generare pachet, plasare comanda, apoi login ca admin pentru produse, stocuri si rapoarte.
+
+\section{Concluzii}
+
+Proiectul \textbf{Fii Activ} respecta cerintele principale: foloseste PostgreSQL si PL/pgSQL, are aplicatie web cu interfata grafica, contine peste 5 tabele, are scripturi de creare si populare, nu foloseste ORM, include algoritmi in baza de date, prinde exceptii SQL in Java si implementeaza triggere.
+
+Partea cea mai importanta este ca baza de date nu este doar un depozit de date. Ea calculeaza nivelul utilizatorului, scorurile sporturilor, recomandarile, pachetele de produse, comenzile si rapoartele. Backend-ul Spring Boot ramane un client al bazei de date, iar frontend-ul ofera interfata pentru utilizator si administrator.
+
+\end{document}

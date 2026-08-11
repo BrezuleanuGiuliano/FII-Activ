@@ -1,0 +1,9 @@
+@keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseDot { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes dashMove { to { stroke-dashoffset: -80; } }
+.card, .form-card, .chart-panel, .table-card, .question-card { animation: slideUp .35s ease both; }
+.pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; transform-origin: center; }
+.motion-line { stroke-dasharray: 18 14; animation: dashMove 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,128 @@
+.app-nav {
+  align-items: center;
+  backdrop-filter: blur(14px);
+  background:
+    radial-gradient(circle at 8% 20%, rgba(56, 189, 248, .22), transparent 24%),
+    linear-gradient(135deg, #061a3f 0%, #08265c 56%, #063b92 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, .28);
+  box-shadow: 0 16px 38px rgba(6, 26, 63, .22);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 88px;
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-nav a {
+  align-items: center;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, .9);
+  display: inline-flex;
+  gap: 8px;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.app-nav a.active, .app-nav a:hover {
+  background: rgba(255, 255, 255, .14);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.brand-link {
+  margin-right: 14px;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+.brand-link:hover,
+.brand-link.active {
+  background: transparent !important;
+  color: inherit !important;
+  transform: none !important;
+}
+.brand-mark {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: inline-flex;
+  height: 70px;
+  justify-content: center;
+  overflow: visible;
+  padding: 0;
+  width: 248px;
+}
+.brand-mark img { display: block; height: 100%; object-fit: contain; width: 100%; }
+.nav-cta { background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); color: white !important; }
+.nav-user { align-items: center; display: flex; gap: 8px; margin-left: auto; }
+.nav-user span {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+.nav-user b { color: var(--color-accent-2); margin-left: 6px; }
+.icon-button { min-height: 36px; padding: 8px 10px; }
+.page-shell { margin: 0 auto; max-width: 1220px; padding: 34px 22px 52px; position: relative; }
+.auth-shell { display: grid; min-height: 100vh; place-items: center; padding: 24px; }
+.intro-panel, .page-heading {
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(209,213,219,.85);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+  padding: 28px;
+}
+.sport-heading { overflow: hidden; position: relative; }
+.sport-heading::after { background: linear-gradient(135deg, rgba(15,98,254,.16), rgba(56,189,248,.28)); border-radius: 999px; content: ""; height: 160px; position: absolute; right: -60px; top: -70px; width: 160px; }
+.sport-heading::before {
+  background: repeating-linear-gradient(135deg, rgba(15,98,254,.08) 0 2px, transparent 2px 18px);
+  content: "";
+  height: 120px;
+  left: -34px;
+  position: absolute;
+  top: 18px;
+  transform: rotate(-10deg);
+  width: 150px;
+}
+.sport-heading > * { position: relative; z-index: 1; }
+.intro-panel h1, .page-shell h1 { font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; margin: 0 0 12px; }
+.grid-steps, .report-grid, .benefit-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.actions, .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.stack { display: grid; gap: 18px; }
+.metric-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.metric-row span { background: #f1f7ff; border: 1px solid #cfe3ff; border-radius: 16px; color: var(--color-gray); padding: 12px 14px; }
+.metric-row strong { color: var(--color-primary-dark); display: block; font-size: 1.25rem; margin-top: 3px; }
+.state-box, .error-box {
+  background: rgba(255,255,255,.94);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  margin: 24px auto;
+  max-width: 760px;
+  padding: 18px;
+}
+.error-box { background: #fff7f7; border-color: #fecaca; color: var(--color-danger); }
+.success-box {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  color: var(--color-success);
+  font-weight: 800;
+  padding: 12px 14px;
+}
+.chart-panel, .table-card {
+  background: rgba(255,255,255,.95);
+  border: 1px solid rgba(209,213,219,.9);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  margin-top: 20px;
+  overflow-x: auto;
+  padding: 20px;
+}

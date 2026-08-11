@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f62fe"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#0f62fe"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="720" fill="#f8fbff"/>
+  <text x="70" y="70" font-family="Arial" font-size="38" font-weight="700" fill="#063b92" style="white-space: pre;">Flux functional: de la chestionar la comanda</text>
+  <text x="70" y="106" font-family="Arial" font-size="20" fill="#475569" style="white-space: pre;">Actiunile utilizatorului declanseaza functii PL/pgSQL care calculeaza recomandari, pachete si comenzi.</text>
+  <g font-family="Arial" filter="url(#shadow)">
+    <g transform="translate(70 190)">
+      <rect width="220" height="190" rx="24" fill="#fff" stroke="#bfdbfe"/>
+      <circle cx="55" cy="58" r="30" fill="url(#blue)"/>
+      <text x="45" y="69" font-size="30" font-weight="700" fill="#fff" style="white-space: pre;">1</text>
+      <text x="13" y="115" font-size="22" font-weight="700" fill="#111827" style="white-space: pre; font-size: 22px;">Profil si chestionar</text>
+      <text x="20" y="150" font-size="16" fill="#475569" style="white-space: pre; font-size: 16px;">USER raspunde la intrebari</text>
+    </g>
+    <g transform="translate(360 190)">
+      <rect width="220" height="190" rx="24" fill="#fff" stroke="#bfdbfe"/>
+      <circle cx="55" cy="58" r="30" fill="#111827"/>
+      <text x="45" y="69" font-size="30" font-weight="700" fill="#fff" style="white-space: pre;">2</text>
+      <text x="30" y="115" font-size="22" font-weight="700" fill="#111827" style="white-space: pre;">Nivel utilizator</text>
+      <text x="30" y="150" font-size="16" fill="#475569" style="white-space: pre;">determine_user_level()</text>
+    </g>
+    <g transform="translate(650 190)">
+      <rect width="220" height="190" rx="24" fill="#fff" stroke="#bfdbfe"/>
+      <circle cx="55" cy="58" r="30" fill="url(#blue)"/>
+      <text x="45" y="69" font-size="30" font-weight="700" fill="#fff" style="white-space: pre;">3</text>
+      <text x="30" y="115" font-size="22" font-weight="700" fill="#111827" style="white-space: pre;">Top sporturi</text>
+      <text x="30" y="150" font-size="16" fill="#475569" style="white-space: pre;">sport_recommendations()</text>
+    </g>
+    <g transform="translate(940 190)">
+      <rect width="220" height="190" rx="24" fill="#fff" stroke="#bfdbfe"/>
+      <circle cx="55" cy="58" r="30" fill="#111827"/>
+      <text x="45" y="69" font-size="30" font-weight="700" fill="#fff" style="white-space: pre;">4</text>
+      <text x="30" y="115" font-size="22" font-weight="700" fill="#111827" style="white-space: pre;">Pachet</text>
+      <text x="30" y="150" font-size="16" fill="#475569" style="white-space: pre;">generate_equipment()</text>
+    </g>
+    <g transform="translate(1230 190)">
+      <rect width="220" height="190" rx="24" fill="#fff" stroke="#bfdbfe"/>
+      <circle cx="55" cy="58" r="30" fill="url(#blue)"/>
+      <text x="45" y="69" font-size="30" font-weight="700" fill="#fff" style="white-space: pre;">5</text>
+      <text x="30" y="115" font-size="22" font-weight="700" fill="#111827" style="white-space: pre;">Comanda</text>
+      <text style="white-space: pre; font-size: 16px;" x="9" y="150" font-size="16" fill="#475569">place_order_from_package()</text>
+    </g>
+  </g>
+  <g stroke="#0f62fe" stroke-width="7" marker-end="url(#arrow)">
+    <path d="M300 285 H350"/>
+    <path d="M590 285 H640"/>
+    <path d="M880 285 H930"/>
+    <path d="M1170 285 H1220"/>
+  </g>
+  <rect x="185.678" y="493.361" width="1030.21" height="125.251" rx="25.441" fill="#0f172a" ry="25.441" style=""/>
+  <text x="230" y="530" font-family="Arial" font-size="23" font-weight="700" fill="#e0f2fe" style="white-space: pre;">Tratare exceptii:</text>
+  <text x="230" y="565" font-family="Arial" font-size="19" fill="#fff" style="white-space: pre;">INSUFFICIENT_STOCK, INCOMPLETE_QUESTIONNAIRE si PACKAGE_NOT_FOUND_OR_FORBIDDEN <tspan x="230" dy="1em">​</tspan>sunt aruncate in PL/pgSQL si transformate in raspunsuri HTTP clare.</text>
+</svg>
